@@ -1,0 +1,15 @@
+# Environment
+.env
+!.env.example
+
+# Rust / Trunk
+/target
+/dist
+
+# Node / Tailwind generated assets
+/node_modules
+/public/styles.css
+
+# OS & Editor
+.DS_Store
+Thumbs.db

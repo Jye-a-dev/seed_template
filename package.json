@@ -1,0 +1,41 @@
+{
+  "name": "seed_template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-ready Rust WebAssembly frontend template built with Seed, Trunk, and Tailwind CSS v4.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "type-check": "cargo check --target wasm32-unknown-unknown",
+    "lint": "cargo clippy --target wasm32-unknown-unknown -- -D warnings && npx eslint scripts/",
+    "format": "cargo fmt && npx prettier --write .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.rs": [
+      "cargo fmt --"
+    ],
+    "*.{mjs,js,json,css,html,md}": [
+      "prettier --write"
+    ],
+    "scripts/*.mjs": [
+      "eslint --fix"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
